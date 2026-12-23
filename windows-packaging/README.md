@@ -1,48 +1,43 @@
 <div dir="rtl">
 
-# بسته‌بندی ویندوز آفلاین — طرح و وضعیت
+# بسته‌بندی ویندوز آفلاین — نسخهٔ Desktop GUI
 
-## وضعیت فعلی (2026-12-24 — build انجام شد)
+این مخزن **Hermes Desktop (نسخهٔ گرافیکی)** رسمی Nous Research را به‌صورت نصاب آفلاین ویندوزی منتشر می‌کند.
+
+## معماری نسخهٔ GUI (چگونه بدون اینترنت کار می‌کند)
+
+Upstream برای ویندوز، واریانت **bundled** را تولید می‌کند: اپ Electron به‌همراه یک `agent-payload` (runtime پایتون + وابستگی‌ها + سورس hermes + Git) که کاملاً داخل نصاب جاسازی می‌شود و در اولین اجرا هیچ دانلودی انجام نمی‌دهد (`install-stamp.json` با `payload: "bundled"` — کد اپ روی نصب bundled، bootstrap آنلاین را صریحاً رد می‌کند).
+
+1. **پوستهٔ GUI**: فایل‌های رسمی اپ دسکتاپ (`Hermes Agent.exe`، `app.asar`، renderer و ...) مستقیماً از artifact رسمی کانال stable v1.0.8 استخراج شده است (MSIX bundle NousResearch.HermesBundled). هیچ بازسازی یا تغییر در کد GUI انجام نشده است.
+2. **payload آفلاین**: payload سنگین رسمی (~1.4GB با تمام extras و node/npm/pnpm) با نسخهٔ لِیْن هم‌قرارداد جایگزین شده است — دقیقاً با همان قرارداد `payload-backend.ts`:
+   - `hermes-agent/` سورس v1.0.8 (همان فهرست حذف‌های `INERT_SNAPSHOT_DIRS` upstream)
+   - `tools/python-3.14.11-offline-win32-x64/` — CPython 3.14.11 embeddable (مطابق `.python-version`)
+   - `tools/git-2.56.1+1-win32-x64/` — MinGit قابل‌حمل (همان الگوی نام upstream برای resolve شدن توسط اپ)
+   - `venv/Lib/site-packages/` — 87 wheel exact-pinned از `uv.lock` خود upstream برای win_amd64/cp314
+   - `bin/hermes.exe` (+ hermes-agent.exe، hermes-acp.exe) — لانچرهای واقعی distlib که با **stub رسمی upstream** mint شده‌اند؛ shebang از مکانیزم `<launcher_dir>` استفاده می‌کند (مستقل از مسیر نصب) و wrapper رسمی upstream هم repo و site-packages را به sys.path اضافه می‌کند
+   - `resources/install-stamp.json` — همان stamp رسمی، فقط مسیر storePython به layout ما اشاره می‌کند
+3. **نصاب**: NSIS 3.13 با UI فارسی/انگلیسی، نصب per-user، شورتکات دسکتاپ/استارت‌منو، vc_redist بی‌صده و Uninstaller با گزینهٔ حفظ پیکربندی — بدون هیچ BAT/CMD/PowerShell.
+
+## وضعیت
 
 | مورد | وضعیت |
 |---|---|
-| سورس رسمی + ثبت دقیق commit | انجام شد |
-| باندل وابستگی آفلاین (Python/wheels/UV/Git/VC++) | انجام شد — 88 پکیج، رزولوشن آفلاین تأیید شد |
-| نصاب گرافیکی `HermesAgent-Setup.exe` | کامپایل شد با NSIS 3.13 (فارسی/انگلیسی، ~172MB) |
-| `HermesAgent-Offline-Full.zip` و `HermesAgent-Source.zip` | در حال ساخت |
-| تست روی ویندوز تمیز (19 مورد طبق الزامات) | untested — به VM ویندوز نیاز دارد (TEST-RESULTS.md) |
-| Release نهایی با سه فایل + SHA-256 | پس از تست |
+| پوستهٔ GUI رسمی v1.0.8 | استخراج از artifact رسمی |
+| payload آفلاین هم‌قرارداد | ساخته و در نصاب جاسازی شد |
+| نصاب `HermesAgent-Setup.exe` (GUI) | کامپایل شد (~294MB) |
+| `HermesAgent-Offline-Full.zip` / `HermesAgent-Source.zip` | ساخته شد |
+| تست روی ویندوز تمیز | untested — به VM ویندوز نیاز دارد (TEST-RESULTS.md) |
 
-## روش ساخت نصاب
+## محدودیت‌ها و تفاوت‌های شفاف نسبت به payload رسمی
 
-- فناوری انتخابی: **NSIS 3** — خروجی `.exe` واقعی گرافیکی با wizard کامل (Welcome، انتخاب مسیر، نوار پیشرفت، Finish)، شورتکات دسکتاپ و استارت‌منو، و Uninstaller.
-- دلیل انتخاب NSIS در این خط تولید: کامپایلر `makensis` به‌صورت بومی روی ماشین ساخت لینوکسی اجرا می‌شود و خروجی ویندوزی واقعی می‌سازد؛ برخلاف Inno Setup که برای ساخت به wine نیاز دارد. از هر سه گزینهٔ مجاز (Inno/NSIS/WiX) این کم‌ریسک‌ترین مسیر برای یک `.exe` گرافیکی واقعی است.
-- هیچ نصبی با BAT/CMD/PowerShell انجام نمی‌شود؛ در صورت نیاز به قدم‌های داخلی، منطق داخل خود نصاب NSIS پیاده‌سازی می‌شود.
+- node/npm/pnpm و برخی ابزارهای builder از `tools/` حذف شده‌اند (بیشترِ حجم رسمی همین‌هاست). عملیات `hermes pm` که به آن‌ها تکیه دارد در این بسته آفلاین کار نمی‌کند؛ هستهٔ agent، gateway، GUI و LM Studio به آن‌ها نیاز ندارند.
+- extrasهای سنگین upstream (در venv رسمی «all extras» sync شده) در این بسته فقط **core** هستند (همان که برای هر session لازم است) — سازگار با LM Studio و هر endpoint سازگار با OpenAI.
+- حجم نصاب: 294MB در برابر 3.28GB باندل رسمی.
 
-## چیدمان پیش‌بینی‌شدهٔ بستهٔ آفلاین
+## تست‌ها
 
-```
-HermesAgent-Offline-Full.zip
-├── runtime/python-3.14-embed-amd64/   runtime پایتون قابل‌حمل (embeddable)
-├── runtime/uv/                        uv.exe برای نصب آفلاین wheels
-├── wheels/                            تمام wheelهای win_amd64 همسو با uv.lock
-├── tools/PortableGit/                 Git قابل‌حمل (فقط در صورت نیاز runtime)
-├── tools/vc_redist.x64.exe            Microsoft VC++ Redistributable
-├── install/                           manifest و فایل‌های پشتیبان نصاب
-└── SHA256SUMS
-```
+فهرست کامل و صادقانه در [TEST-RESULTS.md](TEST-RESULTS.md). هیچ نتیجهٔ ساختگی ثبت نمی‌شود؛ موارد انجام‌نشده `untested` هستند.
 
-## سازگاری LM Studio
+## مجوز
 
-- سورس upstream به‌صورت بومی از LM Studio به‌عنوان provider پشتیبانی می‌کند (`hermes_cli/providers.py` و مراجع دیگر)؛ بنابراین طبق سیاست «حداقل تغییر در معماری»، کار ما روی این موارد است:
-  1. راه‌انداز ویندوزی بدون CMD با پیکربندی ذخیره‌شوندهٔ آدرس سرور محلی (مثلاً `http://localhost:1234/v1`).
-  2. فهرست کردن مدل‌های موجود روی سیستم کاربر و انتخاب آن‌ها — بدون hard-code کردن نام مدل.
-  3. نمایش وضعیت اتصال و اتصال مجدد خودکار با تأخیر نمایی.
-- هیچ وزن مدل باندل نمی‌شود.
-
-## محدودیت‌های شفاف
-
-- ساخت installer و باندل آفلاین در همین پروژه انجام می‌شود، اما «تست روی ویندوز تمیز» به ماشین یا VM ویندوز نیاز دارد؛ تا انجام واقعی، همهٔ نتایج تست `untested` ثبت می‌شود و هیچ نتیجهٔ ساختگی ارائه نخواهد شد.
-- امنیت: توکن GitHub که در گفتگو برای انتشار استفاده شده است، پس از پایان کار باید توسط مالک حساب revoke شود.
-
-</div>
+MIT — کد upstream متعلق به Nous Research است؛ این مخزن فقط بسته‌بندی آفلاین ویندوزی و مستندسازی است.

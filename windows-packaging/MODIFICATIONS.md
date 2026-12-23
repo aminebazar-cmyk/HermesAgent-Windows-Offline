@@ -41,3 +41,13 @@
 Upstream به‌صورت بومی `provider: "lmstudio"` را پشتیبانی می‌کند (`hermes_cli/providers.py`؛ آدرس پیش‌فرض `http://127.0.0.1:1234/v1`). بنابراین نیازی به تغییر کد نبود؛ فقط پیکربندی پیش‌فرض + مستندات فارسی اضافه شد.
 
 </div>
+
+## نسخهٔ Desktop GUI (ویرایش دوم — 2026-12-24)
+
+درخواست کاربر: نسخهٔ **GUI** نه TUI. پاسخ معماری:
+
+1. پوستهٔ GUI از artifact رسمی upstream (MSIX bundle کانال stable v1.0.8) استخراج شد — بدون تغییر در کد GUI.
+2. payload آفلاین رسمی (~1.4GB) با payload لِیْن هم‌قرارداد جایگزین شد؛ قرارداد از `apps/desktop/electron/payload-backend.ts` + `scripts/bundles/native.py` + `scripts/build/mint_launchers.py` upstream استخراج شد.
+3. لانچرهای `bin/*.exe` با همان stub رسمی upstream (108032 بایت، simple_launcher patched) و shebang `<launcher_dir>` mint شدند — مستقل از مسیر نصب.
+4. فایل‌های اضافه‌شده: `windows-packaging/installer/HermesAgent-Setup.nsi` (نسخهٔ GUI)، `windows-packaging/scripts/assemble_gui.py`، `windows-packaging/scripts/redownload.sh`، `windows-packaging/scripts/HERMES-README.txt`.
+5. تغییر در کد اجرایی upstream: همچنان **صفر**.
