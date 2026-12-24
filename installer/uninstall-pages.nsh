@@ -1,13 +1,13 @@
 ; ---- uninstaller init ----
 Function un.onInit
   !insertmacro MUI_UNGETLANGUAGE
-  StrCpy $LogH 0
+  StrCpy $LogH ""
   StrCpy $BackUpWanted 0
   ${GetTime} "" "L" $0 $1 $2 $3 $4 $5 $6
   StrCpy $LogPath "$TEMP\HermesCompleteCleanup-$2$1$0-$4$5$6.log"
   StrCpy $RepPath "$TEMP\HermesCleanupReport-$2$1$0-$4$5$6.txt"
   FileOpen $LogH "$LogPath" w
-  ${If} $LogH != 0
+  ${If} $LogH != ""
     FileWrite $LogH "Hermes Agent Complete Cleanup uninstaller log$\r$\nStarted $2-$1-$0 $4:$5:$6$\r$\nNo shared-dependency protection is applied.$\r$\n----$\r$\n"
   ${EndIf}
   Call un.ScanAll
@@ -878,9 +878,9 @@ Function un.ReportShow
 FunctionEnd
 
 Function un.ReportLeave
-  ${If} $LogH != 0
+  ${If} $LogH != ""
     FileWrite $LogH "=== Cleanup finished; report: $RepPath ===$\r$\n"
     FileClose $LogH
-    StrCpy $LogH 0
+    StrCpy $LogH ""
   ${EndIf}
 FunctionEnd

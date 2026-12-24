@@ -108,14 +108,14 @@ Var BkDir
 
 !macro UNLOG T
   DetailPrint "${T}"
-  ${If} $LogH != 0
+  ${If} $LogH != ""
     FileWrite $LogH "${T}$\r$\n"
   ${EndIf}
 !macroend
 !define UNLOG "!insertmacro UNLOG"
 
 !macro UNLOG2 T
-  ${If} $LogH != 0
+  ${If} $LogH != ""
     FileWrite $LogH "${T}$\r$\n"
   ${EndIf}
 !macroend
