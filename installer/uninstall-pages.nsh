@@ -29,91 +29,87 @@ Var PathRest
 Function un.CompShow
   nsDialogs::Create 1018
   Pop $CompDialog
-  ${NSD_CreateLabel} 0 0 100% 30u "$(UN_COMP_INTRO)"
+  ${NSD_CreateLabel} 0 0 100% 16u "$(UN_COMP_INTRO)"
   Pop $0
-  ${NSD_CreateLabel} 0 32u 100% 10u "$(UN_COMP_WARNLINE)"
+  ${NSD_CreateLabel} 0 16u 100% 8u "$(UN_COMP_WARNLINE)"
   Pop $0
-  StrCpy $1 0      ; slot index counter
-  StrCpy $2 0      ; x left column
-  StrCpy $3 130u   ; x right column
-  ; left column: C1..C8
+  ; left column: C1..C8 ; right column: C9..C15 ; y pitch 9u
   ${If} $F_C1 == 1
-    ${NSD_CreateCheckbox} 0 46u 130u 22u "$(UN_C1)"
+    ${NSD_CreateCheckbox} 0 28u 148u 9u "$(UN_C1)"
     Pop $H_C1
     ${NSD_SetState} $H_C1 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C2 == 1
-    ${NSD_CreateCheckbox} 0 70u 130u 22u "$(UN_C2)"
+    ${NSD_CreateCheckbox} 0 37u 148u 9u "$(UN_C2)"
     Pop $H_C2
     ${NSD_SetState} $H_C2 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C3 == 1
-    ${NSD_CreateCheckbox} 0 94u 130u 22u "$(UN_C3)"
+    ${NSD_CreateCheckbox} 0 46u 148u 9u "$(UN_C3)"
     Pop $H_C3
     ${NSD_SetState} $H_C3 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C4 == 1
-    ${NSD_CreateCheckbox} 0 118u 130u 22u "$(UN_C4)"
+    ${NSD_CreateCheckbox} 0 55u 148u 9u "$(UN_C4)"
     Pop $H_C4
     ${NSD_SetState} $H_C4 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C5 == 1
-    ${NSD_CreateCheckbox} 0 142u 130u 22u "$(UN_C5)"
+    ${NSD_CreateCheckbox} 0 64u 148u 9u "$(UN_C5)"
     Pop $H_C5
     ${NSD_SetState} $H_C5 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C6 == 1
-    ${NSD_CreateCheckbox} 0 166u 130u 22u "$(UN_C6)"
+    ${NSD_CreateCheckbox} 0 73u 148u 9u "$(UN_C6)"
     Pop $H_C6
     ${NSD_SetState} $H_C6 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C7 == 1
-    ${NSD_CreateCheckbox} 0 190u 130u 22u "$(UN_C7)"
+    ${NSD_CreateCheckbox} 0 82u 148u 9u "$(UN_C7)"
     Pop $H_C7
     ${NSD_SetState} $H_C7 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C8 == 1
-    ${NSD_CreateCheckbox} 0 214u 130u 22u "$(UN_C8)"
+    ${NSD_CreateCheckbox} 0 91u 148u 9u "$(UN_C8)"
     Pop $H_C8
     ${NSD_SetState} $H_C8 ${BST_CHECKED}
   ${EndIf}
-  ; right column: C9..C15
   ${If} $F_C9 == 1
-    ${NSD_CreateCheckbox} 132 46u 130u 22u "$(UN_C9)"
+    ${NSD_CreateCheckbox} 152u 28u 148u 9u "$(UN_C9)"
     Pop $H_C9
     ${NSD_SetState} $H_C9 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C10 == 1
-    ${NSD_CreateCheckbox} 132 70u 130u 22u "$(UN_C10)"
+    ${NSD_CreateCheckbox} 152u 37u 148u 9u "$(UN_C10)"
     Pop $H_C10
     ${NSD_SetState} $H_C10 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C11 == 1
-    ${NSD_CreateCheckbox} 132 94u 130u 22u "$(UN_C11)"
+    ${NSD_CreateCheckbox} 152u 46u 148u 9u "$(UN_C11)"
     Pop $H_C11
     ${NSD_SetState} $H_C11 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C12 == 1
-    ${NSD_CreateCheckbox} 132 118u 130u 22u "$(UN_C12)"
+    ${NSD_CreateCheckbox} 152u 55u 148u 9u "$(UN_C12)"
     Pop $H_C12
     ${NSD_SetState} $H_C12 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C13 == 1
-    ${NSD_CreateCheckbox} 132 142u 130u 22u "$(UN_C13)"
+    ${NSD_CreateCheckbox} 152u 64u 148u 9u "$(UN_C13)"
     Pop $H_C13
     ${NSD_SetState} $H_C13 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C14 == 1
-    ${NSD_CreateCheckbox} 132 166u 130u 22u "$(UN_C14)"
+    ${NSD_CreateCheckbox} 152u 73u 148u 9u "$(UN_C14)"
     Pop $H_C14
     ${NSD_SetState} $H_C14 ${BST_CHECKED}
   ${EndIf}
   ${If} $F_C15 == 1
-    ${NSD_CreateCheckbox} 132 190u 130u 22u "$(UN_C15)"
+    ${NSD_CreateCheckbox} 152u 82u 148u 9u "$(UN_C15)"
     Pop $H_C15
     ${NSD_SetState} $H_C15 ${BST_CHECKED}
   ${EndIf}
-  ${NSD_CreateCheckbox} 0 240u 100% 12u "$(UN_BACKUP_CHK)"
+  ${NSD_CreateCheckbox} 0 104u 100% 9u "$(UN_BACKUP_CHK)"
   Pop $0
   nsDialogs::Show
 FunctionEnd

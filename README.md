@@ -24,10 +24,10 @@
 - `windows-packaging/installer/` — اسکریپت NSIS (نسخه Unicode، MUI2، فارسی + English)
 - `windows-packaging/scripts/` — اسکریپت‌های ساخت (assemble/filter/launchers)
 - `payload-docs/` — مستندات فارسی داخل بسته (README، INSTALL، LM-STUDIO، UNINSTALL)
-- [PROVENANCE.md](windows-packaging/PROVENANCE.md) — منشا دقیق همه اجزا + چک‌سام
-- [MODIFICATIONS.md](windows-packaging/MODIFICATIONS.md) — فهرست کامل افزودنی‌های بسته‌بندی (هیچ تغییری در کد بالادست)
-- [TEST-RESULTS.md](windows-packaging/TEST-RESULTS.md) — نتایج صادقانه تست‌ها
-- [BUILD.md](windows-packaging/BUILD.md) — بازسازی کامل از صفر
+- [PROVENANCE.md](PROVENANCE.md) — منشا دقیق همه اجزا + چک‌سام
+- [MODIFICATIONS.md](MODIFICATIONS.md) — فهرست کامل افزودنی‌های بسته‌بندی (هیچ تغییری در کد بالادست)
+- [TEST-RESULTS.md](TEST-RESULTS.md) — نتایج صادقانه تست‌ها
+- [BUILD.md](BUILD.md) — بازسازی کامل از صفر
 
 ## پروانه
 
