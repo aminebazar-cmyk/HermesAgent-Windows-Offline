@@ -1,0 +1,3 @@
+ae0bf0402773dd4ead62086104c28ac29ea4baa5c5cf9d32e6e4b3c138577055  HermesAgent-Setup.exe
+7d294a9d292156570951f6c81003e41223bb023ab64f288a333eccac64b68a4c  HermesAgent-Offline-Full.zip
+9fc1e61f41c99a4c686c09937cc888ee0eb74f5c079da82a77dbe0770d0f7968  HermesAgent-Source.zip
